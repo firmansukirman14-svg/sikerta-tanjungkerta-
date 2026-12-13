@@ -785,9 +785,9 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <button type="button" data-sos-hold
               
-              class="btn-interact sos-pulse inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-emergencyRed hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm" aria-label="Tekan dan tahan empat detik untuk mengirim SOS tanpa formulir">
+              class="btn-interact sos-pulse inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-emergencyRed hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-sm" aria-label="Ketuk untuk membuka konfirmasi pengiriman SOS">
               <i data-lucide="siren" class="w-4 h-4"></i>
-              <span class="sos-hold-label">Tahan 4 detik untuk SOS</span>
+              <span class="sos-hold-label">KIRIM SINYAL SOS</span>
             </button>
             <a href="https://wa.me/6283185599953?text=Halo%20Admin%20SI-KERTA%20Desa%20Tanjungkerta%2C%20saya%20butuh%20bantuan%20segera."
               target="_blank" rel="noopener"
@@ -5936,7 +5936,7 @@ Waktu: ${new Date().toLocaleString('id-ID')}`;
       <p class="text-xs font-bold uppercase tracking-widest text-rose-600">Sinyal darurat</p>
       <div id="sosCountdown" class="my-2 text-3xl font-black tracking-wide text-rose-600">SOS</div>
       <h2 id="sosHoldTitle" class="text-lg font-bold text-slate-900">Kirim sinyal darurat sekarang?</h2>
-      <p id="sosHoldHint" class="mt-2 text-sm text-slate-500">Ketuk tombol kirim untuk menghubungi petugas. Tidak perlu mengisi formulir.</p>
+      <p id="sosHoldHint" class="mt-2 text-sm text-slate-500">Tekan tombol Kirim SOS sekarang untuk mengirim sinyal darurat dan lokasi GPS jika tersedia.</p>
       <button id="sosConfirmSend" type="button" onclick="konfirmasiKirimSOS()" class="mt-5 min-h-12 w-full rounded-xl bg-rose-600 text-white font-bold">Kirim SOS sekarang</button>
       <button id="sosCancelBtn" type="button" onclick="batalkanSOS()" class="mt-2 min-h-12 w-full rounded-xl border border-slate-200 bg-slate-50 font-semibold text-slate-700">Batal</button>
     </div>
