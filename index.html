@@ -1555,6 +1555,13 @@ CREATE POLICY "Allow delete news" ON public.berita_desa FOR DELETE USING (true);
 
             <div id="qrAdminTools" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-3 space-y-2">
               <label class="text-xs font-semibold">Verifikasi QR / Kode Pendaftaran</label>
+              <button type="button" onclick="mulaiScanQRAdmin()" class="w-full rounded-xl bg-deepGreen px-4 py-3 text-sm font-bold text-white flex items-center justify-center gap-2"><i data-lucide="camera" class="w-4 h-4"></i> Mulai Scan QR dengan Kamera</button>
+              <div id="qrCameraPanel" class="hidden space-y-2">
+                <div id="qrCameraBox" class="w-full overflow-hidden rounded-xl bg-slate-950"></div>
+                <button type="button" onclick="hentikanScanQRAdmin()" class="w-full rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700">Tutup Kamera</button>
+                <p id="qrCameraStatus" class="text-xs text-inkSecondary" aria-live="polite">Arahkan kamera ke QR pendaftar.</p>
+              </div>
+              <label class="block text-xs font-semibold pt-2">Atau masukkan kode secara manual</label>
               <div class="flex gap-2"><input id="qrVerifyCode" class="min-w-0 flex-1 rounded-lg border border-slate-300 p-2 text-sm" placeholder="Contoh: SKT-2026-000001"><button type="button" onclick="verifikasiKodePendaftaran()" class="rounded-lg bg-deepGreen px-3 py-2 text-xs font-bold text-white">Verifikasi</button></div>
               <p id="qrVerifyResult" class="text-xs text-inkSecondary" aria-live="polite"></p>
             </div>
@@ -4084,6 +4091,64 @@ ${ev.persyaratan ? `<div style="margin-top:18px"><small style="color:#64748b">PE
       if(error)return showToast('Gagal mengirim jawaban: '+error.message,'error');
       showToast('Terima kasih, jawaban survei tersimpan.');e.target.reset();
     }
+    let qrAdminScanner = null;
+    let qrAdminScanBusy = false;
+
+    async function mulaiScanQRAdmin(){
+      const panel = document.getElementById('qrCameraPanel');
+      const status = document.getElementById('qrCameraStatus');
+      if (!panel || !status) return;
+      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+        status.textContent = 'Kamera membutuhkan HTTPS dan izin kamera browser.';
+        panel.classList.remove('hidden');
+        return;
+      }
+      panel.classList.remove('hidden');
+      status.textContent = 'Menyiapkan kamera...';
+      try {
+        if (!window.Html5Qrcode) {
+          await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Gagal memuat pemindai QR. Periksa koneksi internet.'));
+            document.head.appendChild(script);
+          });
+        }
+        qrAdminScanner = new Html5Qrcode('qrCameraBox');
+        await qrAdminScanner.start(
+          { facingMode: 'environment' },
+          { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1 },
+          async (decodedText) => {
+            if (qrAdminScanBusy) return;
+            qrAdminScanBusy = true;
+            const input = document.getElementById('qrVerifyCode');
+            if (input) input.value = decodedText.trim();
+            status.textContent = 'QR terbaca. Memverifikasi pendaftaran...';
+            await hentikanScanQRAdmin();
+            await verifikasiKodePendaftaran();
+            qrAdminScanBusy = false;
+          },
+          () => {}
+        );
+        status.textContent = 'Kamera aktif. Arahkan ke QR pada tiket pendaftaran.';
+      } catch (err) {
+        status.textContent = 'Kamera gagal dibuka: ' + (err.message || err);
+        qrAdminScanner = null;
+      }
+    }
+
+    async function hentikanScanQRAdmin(){
+      if (qrAdminScanner) {
+        try {
+          if (qrAdminScanner.isScanning) await qrAdminScanner.stop();
+          await qrAdminScanner.clear();
+        } catch (err) {}
+        qrAdminScanner = null;
+      }
+      document.getElementById('qrCameraPanel')?.classList.add('hidden');
+    }
+
     async function verifikasiKodePendaftaran(){
       const input=document.getElementById('qrVerifyCode');const out=document.getElementById('qrVerifyResult');
       if(!input||!input.value.trim())return showToast('Masukkan kode pendaftaran.','warn');
