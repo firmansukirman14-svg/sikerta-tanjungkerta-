@@ -1763,35 +1763,48 @@ CREATE POLICY "Allow delete news" ON public.berita_desa FOR DELETE USING (true);
   </nav>
 
   <!-- Mobile More Services Sheet -->
-  <div id="mobileMenuSheet" class="lg:hidden fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-xs items-end" onclick="if(event.target===this) toggleMobileMenuSheet()">
-    <div class="bg-white w-full rounded-t-3xl p-5 pb-24 space-y-4 border-t border-slate-200 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <span class="font-display font-bold text-sm text-slate-900">Semua Layanan SI-KERTA</span>
-        <button type="button" onclick="toggleMobileMenuSheet()" class="p-1.5 rounded-lg bg-slate-100 text-inkSecondary">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-      <div class="grid grid-cols-3 gap-2.5 text-xs font-semibold text-inkPrimary">
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('peta')" class="more-service-item"><i data-lucide="map-pinned"></i><span>Peta Kejadian</span></button>
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('lapor')" class="more-service-item"><i data-lucide="map-pin-plus"></i><span>Lapor Warga</span></button>
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('posyandu')" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5">
-          <i data-lucide="heart-pulse" class="w-5 h-5 text-sky-600"></i>
-          <span>Posyandu</span>
-        </button>
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('umkm')" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5">
-          <i data-lucide="store" class="w-5 h-5 text-purple-600"></i>
-          <span>UMKM</span>
-        </button>
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('layanan')" class="more-service-item"><i data-lucide="layout-grid"></i><span>Layanan Lainnya</span></button>
-        <button type="button" onclick="toggleMobileMenuSheet(); switchTab('admin')" class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5">
-          <i data-lucide="shield-check" class="w-5 h-5 text-deepGreen"></i>
-          <span>Admin</span>
-        </button>
-      </div>
+<div id="mobileMenuSheet"
+     class="lg:hidden fixed inset-0 z-40 hidden bg-slate-950/40 backdrop-blur-xs items-end"
+     onclick="if(event.target===this) toggleMobileMenuSheet()">
+  <div class="sk-mobile-sheet-panel">
+    <div class="sk-mobile-sheet-heading">
+      <span>Semua Layanan SI-KERTA</span>
+      <button type="button" onclick="toggleMobileMenuSheet()" aria-label="Tutup menu"
+              class="sk-mobile-sheet-close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="sk-mobile-services-grid">
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('peta')">
+        <span class="sk-mobile-service-icon"><i data-lucide="map-pinned"></i></span>
+        <span>Peta Kejadian</span>
+      </button>
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('lapor')">
+        <span class="sk-mobile-service-icon"><i data-lucide="map-pin-plus"></i></span>
+        <span>Lapor Warga</span>
+      </button>
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('posyandu')">
+        <span class="sk-mobile-service-icon"><i data-lucide="heart-pulse"></i></span>
+        <span>Posyandu</span>
+      </button>
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('umkm')">
+        <span class="sk-mobile-service-icon"><i data-lucide="store"></i></span>
+        <span>UMKM</span>
+      </button>
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('layanan')">
+        <span class="sk-mobile-service-icon"><i data-lucide="layout-grid"></i></span>
+        <span>Layanan Lainnya</span>
+      </button>
+      <button type="button" class="sk-mobile-service-item" onclick="toggleMobileMenuSheet(); switchTab('admin')">
+        <span class="sk-mobile-service-icon"><i data-lucide="shield-check"></i></span>
+        <span>Admin</span>
+      </button>
     </div>
   </div>
+</div>
 
-  <script>
+<script>
 
     // ==========================================
     // AKSESIBILITAS: TalkBack, teks, kontras, suara
@@ -6821,100 +6834,169 @@ Waktu: ${new Date().toLocaleString('id-ID')}`;
 
 
 <style>
-/* SI-KERTA MOBILE MENU COMPACT 3-COLUMN FIX */
-#mobileMenuSheet>div{
-  max-height:52dvh!important;
+/* SI-KERTA MOBILE MENU DEFINITIVE LAYOUT */
+#mobileMenuSheet .sk-mobile-sheet-panel{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-height:44vh!important;
+  max-height:44dvh!important;
   overflow-y:auto!important;
-  padding:15px 14px calc(18px + env(safe-area-inset-bottom)) 22px!important;
+  overscroll-behavior:contain!important;
+  padding:12px 14px max(16px,env(safe-area-inset-bottom)) 36px!important;
   border-radius:24px 24px 0 0!important;
+  background:#F8FAFC!important;
+  border:0!important;
+  box-shadow:0 -12px 35px rgba(6,78,59,.14)!important;
 }
-#mobileMenuSheet>div:before{
-  margin:-5px auto 12px!important;
+#mobileMenuSheet .sk-mobile-sheet-panel:before,
+#mobileMenuSheet .sk-mobile-sheet-panel:after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
 }
-#mobileMenuSheet>div>.flex.items-center.justify-between{
-  min-height:40px!important;
-  padding:0 2px 9px 28px!important;
+#mobileMenuSheet .sk-mobile-sheet-heading{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:38px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
   gap:8px!important;
+  padding:0 0 8px!important;
+  margin:0 0 8px!important;
+  border:0!important;
   border-bottom:1px solid #D1FAE5!important;
 }
-#mobileMenuSheet>div>.flex.items-center.justify-between>span{
-  font-size:15px!important;
-  line-height:1.3!important;
-  font-weight:800!important;
+#mobileMenuSheet .sk-mobile-sheet-heading>span{
   color:#064E3B!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1.3!important;
 }
-#mobileMenuSheet>div>.grid{
+#mobileMenuSheet .sk-mobile-sheet-close{
+  box-sizing:border-box!important;
+  width:32px!important;
+  height:32px!important;
+  min-width:32px!important;
+  padding:7px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:9px!important;
+  background:#D1FAE5!important;
+  color:#064E3B!important;
+  box-shadow:none!important;
+}
+#mobileMenuSheet .sk-mobile-sheet-close svg{
+  width:18px!important;
+  height:18px!important;
+}
+#mobileMenuSheet .sk-mobile-services-grid{
+  box-sizing:border-box!important;
+  display:grid!important;
+  width:100%!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:9px 8px!important;
-  padding:10px 0 0 4px!important;
+  grid-template-rows:repeat(2,minmax(0,auto))!important;
+  gap:10px 8px!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  background:transparent!important;
 }
-#mobileMenuSheet .grid>button{
+#mobileMenuSheet .sk-mobile-service-item{
+  box-sizing:border-box!important;
+  width:100%!important;
   min-width:0!important;
-  min-height:88px!important;
-  padding:7px 3px!important;
+  min-height:76px!important;
+  padding:4px 2px!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:center!important;
   justify-content:center!important;
-  gap:6px!important;
-  border:1px solid transparent!important;
-  border-radius:12px!important;
+  gap:5px!important;
+  border:0!important;
+  border-radius:10px!important;
+  outline:0!important;
   background:transparent!important;
   box-shadow:none!important;
   color:#064E3B!important;
   font-size:10px!important;
   font-weight:750!important;
-  line-height:1.25!important;
+  line-height:1.2!important;
   text-align:center!important;
 }
-#mobileMenuSheet .grid>button svg{
-  box-sizing:border-box!important;
-  display:block!important;
-  width:46px!important;
-  height:46px!important;
-  min-width:46px!important;
-  min-height:46px!important;
-  padding:11px!important;
+#mobileMenuSheet .sk-mobile-service-item:before,
+#mobileMenuSheet .sk-mobile-service-item:after,
+#mobileMenuSheet .sk-mobile-service-icon:before,
+#mobileMenuSheet .sk-mobile-service-icon:after,
+#mobileMenuSheet .sk-mobile-service-item svg:before,
+#mobileMenuSheet .sk-mobile-service-item svg:after{
+  content:none!important;
+  display:none!important;
   border:0!important;
-  border-radius:13px!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#mobileMenuSheet .sk-mobile-service-icon{
+  box-sizing:border-box!important;
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:12px!important;
+  outline:0!important;
   background:#D1FAE5!important;
+  box-shadow:none!important;
+  color:#059669!important;
+}
+#mobileMenuSheet .sk-mobile-service-icon svg{
+  display:block!important;
+  width:23px!important;
+  height:23px!important;
+  min-width:23px!important;
+  min-height:23px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
   color:#059669!important;
   stroke:#064E3B!important;
-  flex-shrink:0!important;
 }
-#mobileMenuSheet .grid>button span{
+#mobileMenuSheet .sk-mobile-service-item>span:last-child{
   display:block!important;
-  max-width:100%!important;
+  width:100%!important;
   margin:0!important;
+  padding:0!important;
   color:#064E3B!important;
+  white-space:normal!important;
 }
-#mobileMenuSheet .grid>button:active{
-  transform:scale(.96);
-  background:#F8FAFC!important;
+#mobileMenuSheet .sk-mobile-service-item:active{
+  background:#D1FAE5!important;
+  transform:scale(.97);
 }
-#mobileMenuSheet button:focus-visible{
+#mobileMenuSheet .sk-mobile-sheet-close:focus-visible,
+#mobileMenuSheet .sk-mobile-service-item:focus-visible{
   outline:2px solid #059669!important;
   outline-offset:2px!important;
 }
 @media(max-width:380px){
-  #mobileMenuSheet>div{
-    padding-left:20px!important;
-    padding-right:12px!important;
+  #mobileMenuSheet .sk-mobile-sheet-panel{
+    padding-left:36px!important;
+    padding-right:10px!important;
   }
-  #mobileMenuSheet>div>.grid{
-    gap:7px 5px!important;
-    padding-left:3px!important;
+  #mobileMenuSheet .sk-mobile-services-grid{
+    gap:8px 5px!important;
   }
-  #mobileMenuSheet .grid>button{
-    min-height:82px!important;
+  #mobileMenuSheet .sk-mobile-service-item{
     font-size:9px!important;
-  }
-  #mobileMenuSheet .grid>button svg{
-    width:43px!important;
-    height:43px!important;
-    min-width:43px!important;
-    min-height:43px!important;
-    padding:10px!important;
   }
 }
 </style>
