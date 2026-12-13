@@ -557,7 +557,7 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
       </div>
 
       <!-- A. HERO SECTION (Fintech / Modern Gov Clean Hierarchy) -->
-      <div class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div id="berandaHero" class="surface-card rounded-3xl p-6 sm:p-8 lg:p-10 relative overflow-hidden">
         <div class="max-w-2xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mintSoft/80 text-deepGreen text-xs font-semibold">
             <span class="w-1.5 h-1.5 rounded-full bg-emeraldBrand"></span>
@@ -658,7 +658,7 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
           <p class="text-xs text-inkSecondary">Pilih layanan publik atau pelaporan lapangan yang Anda butuhkan.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div id="layananUtamaGrid" class="grid grid-cols-1 md:grid-cols-12 gap-4">
           <!-- Primary Highlight Card: Peta Kejadian -->
           <button type="button" onclick="switchTab('peta')"
             class="surface-card surface-card-hover btn-interact md:col-span-6 rounded-2xl p-5 text-left flex flex-col justify-between gap-4">
@@ -745,7 +745,7 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
       </div>
 
       <!-- D. INFORMASI DESA & JADWAL PELAYANAN -->
-      <div class="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div id="infoPelayananSection" class="surface-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-lg font-bold text-slate-900">Informasi & Jadwal Pelayanan Desa</h2>
@@ -767,7 +767,7 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
       </div>
 
       <!-- E. EMERGENCY / SOS SECTION -->
-      <div class="surface-card rounded-3xl p-5 sm:p-6 border-rose-200 bg-rose-50/40">
+      <div id="sosEmergencySection" class="surface-card rounded-3xl p-5 sm:p-6 border-rose-200 bg-rose-50/40">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="space-y-1.5 max-w-xl">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-100 text-emergencyRed text-[11px] font-bold">
@@ -948,7 +948,7 @@ header.sticky button[onclick*="bukaModalAkun"]{max-width:36vw!important;min-widt
     <!-- =========================================================
          3. PETA KEJADIAN DESA (INTERACTIVE GIS)
     ========================================================== -->
-    <section id="view-peta" class="app-view view-enter hidden space-y-5">
+    <section id="view-peta" class="app-view view-enter hidden space-y-5 sikerta-peta-premium">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 class="font-display text-2xl font-extrabold text-slate-900 tracking-tight">Peta Kejadian Desa</h1>
@@ -4279,6 +4279,1261 @@ ${ev.persyaratan ? `<div style="margin-top:18px"><small style="color:#64748b">PE
 <button class="back" onclick="window.close()">Tutup Tiket</button>
 </div>
 </main>
+
+<style>
+/* SI-KERTA HERO PREMIUM */
+#berandaHero {
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden!important;
+  min-height:300px;
+  padding:clamp(25px,5vw,48px)!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  border-radius:28px!important;
+  background:linear-gradient(125deg,#064e3b 0%,#087653 55%,#0d966b 100%)!important;
+  box-shadow:0 18px 42px rgba(6,78,59,.16)!important;
+}
+#berandaHero::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:300px;height:300px;
+  right:-100px;top:-125px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:50%;
+  box-shadow:0 0 0 28px rgba(255,255,255,.045),0 0 0 62px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+#berandaHero > .max-w-2xl {
+  position:relative;
+  z-index:1;
+}
+#berandaHero h1 {
+  max-width:650px;
+  color:#fff!important;
+  font-size:clamp(29px,5vw,46px)!important;
+  line-height:1.13!important;
+  letter-spacing:-.045em!important;
+}
+#berandaHero p {
+  max-width:590px;
+  color:rgba(255,255,255,.82)!important;
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+#berandaHero .inline-flex.items-center {
+  color:#d1fae5!important;
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.2);
+}
+#berandaHero .pt-2 {
+  gap:10px!important;
+}
+#berandaHero .pt-2 button {
+  min-height:47px;
+  padding:12px 16px!important;
+  border-radius:14px!important;
+}
+#berandaHero .pt-2 button:first-child {
+  background:#d1fae5!important;
+  color:#064e3b!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.10);
+}
+#berandaHero .pt-2 button:last-child {
+  background:rgba(255,255,255,.10)!important;
+  color:#fff!important;
+  border-color:rgba(255,255,255,.3)!important;
+}
+@media(max-width:640px) {
+  #berandaHero {
+    min-height:0;
+    padding:25px 21px!important;
+    border-radius:24px!important;
+  }
+  #berandaHero h1 {
+    font-size:clamp(28px,7.5vw,36px)!important;
+  }
+  #berandaHero p {
+    font-size:13px!important;
+    line-height:1.7!important;
+  }
+  #berandaHero .pt-2 {
+    display:grid!important;
+    grid-template-columns:1fr;
+    gap:9px!important;
+  }
+  #berandaHero .pt-2 button {
+    width:100%;
+    justify-content:center;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA SERVICE GRID PREMIUM */
+#layananUtamaGrid {
+  gap:14px!important;
+}
+#layananUtamaGrid > button {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #e2eee8!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#fff 0%,#f8fcfa 100%)!important;
+  box-shadow:0 5px 18px rgba(15,65,45,.045)!important;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+#layananUtamaGrid > button:active {
+  transform:scale(.985);
+  box-shadow:0 2px 8px rgba(15,65,45,.08)!important;
+}
+#layananUtamaGrid > button:nth-child(1),
+#layananUtamaGrid > button:nth-child(2) {
+  min-height:205px;
+  padding:21px!important;
+}
+#layananUtamaGrid > button:nth-child(1) {
+  background:linear-gradient(145deg,#f0fdf7,#fff)!important;
+  border-color:#ccebdd!important;
+}
+#layananUtamaGrid > button:nth-child(2) {
+  background:linear-gradient(145deg,#f3f7ff,#fff)!important;
+  border-color:#dce5f5!important;
+}
+#layananUtamaGrid > button:nth-child(-n+2) > div:first-child > div:first-child {
+  width:50px!important;
+  height:50px!important;
+  border-radius:16px!important;
+}
+#layananUtamaGrid > button:nth-child(-n+2) > div:first-child i {
+  width:23px!important;
+  height:23px!important;
+}
+#layananUtamaGrid h3,
+#layananUtamaGrid button > div > div {
+  letter-spacing:-.015em;
+}
+#layananUtamaGrid button p {
+  line-height:1.65!important;
+}
+#layananUtamaGrid > button:nth-child(n+3) {
+  min-height:145px;
+  padding:17px!important;
+  gap:12px!important;
+}
+#layananUtamaGrid > button:nth-child(n+3) > div:first-child {
+  width:43px!important;
+  height:43px!important;
+  border-radius:14px!important;
+}
+@media(hover:hover) {
+  #layananUtamaGrid > button:hover {
+    transform:translateY(-3px);
+    border-color:#a7d9c2!important;
+    box-shadow:0 12px 25px rgba(15,65,45,.09)!important;
+  }
+}
+@media(max-width:640px) {
+  #layananUtamaGrid {gap:10px!important}
+  #layananUtamaGrid > button:nth-child(1),
+  #layananUtamaGrid > button:nth-child(2) {
+    min-height:155px!important;
+    padding:16px!important;
+    border-radius:19px!important;
+  }
+  #layananUtamaGrid > button:nth-child(n+3) {
+    min-height:132px!important;
+    padding:13px!important;
+    border-radius:17px!important;
+    gap:9px!important;
+  }
+  #layananUtamaGrid > button:nth-child(n+3) > div:first-child {
+    width:38px!important;
+    height:38px!important;
+  }
+  #layananUtamaGrid > button:nth-child(n+3) > div:first-child i {
+    width:19px!important;
+    height:19px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA INFO PELAYANAN PREMIUM */
+#infoPelayananSection {
+  border:1px solid #e0eee6!important;
+  border-radius:25px!important;
+  background:linear-gradient(150deg,#fff 0%,#f7fcf9 100%)!important;
+  box-shadow:0 8px 26px rgba(15,65,45,.045)!important;
+}
+#infoPelayananSection h2 {
+  letter-spacing:-.025em;
+}
+#infoPelayananSection > div:first-child button {
+  min-height:36px;
+  white-space:nowrap;
+  border-radius:12px!important;
+}
+#papanInfoBeranda {
+  gap:12px!important;
+}
+#papanInfoBeranda > * {
+  min-width:0;
+  border:1px solid #e5eee8!important;
+  border-radius:17px!important;
+  background:#fff!important;
+  box-shadow:0 3px 12px rgba(15,65,45,.035);
+  overflow:hidden;
+}
+@media(max-width:640px) {
+  #infoPelayananSection {
+    padding:17px!important;
+    border-radius:21px!important;
+  }
+  #infoPelayananSection > div:first-child {
+    align-items:flex-start!important;
+  }
+  #infoPelayananSection h2 {
+    font-size:17px!important;
+    line-height:1.3!important;
+  }
+  #infoPelayananSection > div:first-child > div:last-child {
+    width:100%;
+  }
+  #infoPelayananSection > div:first-child button {
+    flex:1;
+    justify-content:center;
+  }
+  #papanInfoBeranda {
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+  #papanInfoBeranda > * {
+    padding:14px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA SOS EMERGENCY PREMIUM */
+#sosEmergencySection {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #fecaca!important;
+  border-radius:25px!important;
+  background:linear-gradient(135deg,#fff7f7 0%,#fff 58%,#fff1f2 100%)!important;
+  box-shadow:0 8px 26px rgba(190,35,55,.07)!important;
+}
+#sosEmergencySection h2 {
+  letter-spacing:-.025em;
+}
+#sosEmergencySection [data-sos-hold] {
+  min-height:49px;
+  justify-content:center;
+  border-radius:15px!important;
+  box-shadow:0 5px 15px rgba(190,35,55,.18)!important;
+  touch-action:manipulation;
+}
+#sosEmergencySection a[href^="https://wa.me/"] {
+  min-height:49px;
+  justify-content:center;
+  border-radius:15px!important;
+}
+#sosEmergencySection #sosInlinePanel {
+  border-color:#fecaca!important;
+}
+#sosEmergencySection #formDarurat {
+  border-radius:19px!important;
+  box-shadow:0 5px 18px rgba(120,30,40,.045);
+}
+@media(max-width:640px) {
+  #sosEmergencySection {
+    padding:17px!important;
+    border-radius:21px!important;
+  }
+  #sosEmergencySection h2 {
+    font-size:19px!important;
+    line-height:1.3!important;
+  }
+  #sosEmergencySection > div:first-child > div:last-child {
+    width:100%;
+  }
+  #sosEmergencySection [data-sos-hold],
+  #sosEmergencySection a[href^="https://wa.me/"] {
+    flex:1 1 100%;
+    width:100%;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA PREMIUM HEADER */
+header.sticky {
+  background:rgba(255,255,255,.91)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  backdrop-filter:blur(18px)!important;
+  border-bottom:1px solid #e1ebe5!important;
+  box-shadow:0 4px 20px rgba(6,63,45,.055)!important;
+}
+header.sticky > div {
+  min-height:72px!important;
+  height:auto!important;
+  padding-top:9px!important;
+  padding-bottom:9px!important;
+}
+header.sticky > div > button:first-child {
+  gap:11px!important;
+}
+header.sticky > div > button:first-child > div:first-child {
+  width:45px!important;
+  height:45px!important;
+  border-radius:15px!important;
+  background:linear-gradient(145deg,#087b5b,#064e3b)!important;
+  box-shadow:0 5px 13px rgba(6,78,59,.2)!important;
+}
+header.sticky > div > button:first-child > div:first-child svg {
+  width:23px!important;
+  height:23px!important;
+}
+header.sticky .group span.font-display,
+header.sticky > div > button:first-child span.font-display {
+  font-size:17px!important;
+  letter-spacing:-.045em!important;
+}
+header.sticky > div > button:first-child p {
+  color:#718078!important;
+  font-size:10px!important;
+  letter-spacing:.005em;
+}
+header.sticky nav {
+  border:1px solid #e5eee8!important;
+  background:#f5f9f6!important;
+  border-radius:14px!important;
+}
+header.sticky nav button {
+  white-space:nowrap;
+  transition:background .18s ease,color .18s ease;
+}
+header.sticky button[onclick*="bukaModalAkun"] {
+  min-height:41px!important;
+  border-color:#cfe5d9!important;
+  background:#f3faf6!important;
+  color:#075b43!important;
+  border-radius:13px!important;
+}
+header.sticky button[onclick*="bukaModalAkun"] svg {
+  color:#07845d!important;
+}
+header.sticky button[onclick*="toggleLansia"],
+header.sticky button[title^="Ubah Ukuran Teks"] {
+  border-radius:12px!important;
+}
+@media(max-width:640px) {
+  header.sticky > div {
+    min-height:66px!important;
+    padding:7px 12px!important;
+    gap:6px!important;
+  }
+  header.sticky > div > button:first-child {
+    gap:8px!important;
+  }
+  header.sticky > div > button:first-child > div:first-child {
+    width:40px!important;
+    height:40px!important;
+    border-radius:13px!important;
+  }
+  header.sticky > div > button:first-child span.font-display {
+    font-size:15px!important;
+  }
+  header.sticky > div > button:first-child p {
+    font-size:9px!important;
+  }
+  header.sticky > div > div:last-child {
+    gap:6px!important;
+  }
+  header.sticky button[onclick*="bukaModalAkun"] {
+    min-height:38px!important;
+    padding:0 9px!important;
+    gap:5px!important;
+    border-radius:11px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA NEWS PORTAL PREMIUM */
+#view-berita {
+  gap:24px!important;
+}
+#beritaListView {
+  gap:22px!important;
+}
+#beritaListView > div:first-child {
+  padding:23px!important;
+  border:1px solid #dcece3;
+  border-radius:24px;
+  background:linear-gradient(135deg,#effaf4 0%,#fff 75%)!important;
+  box-shadow:0 8px 24px rgba(15,65,45,.045);
+}
+#beritaListView > div:first-child h1 {
+  font-size:clamp(24px,4vw,32px)!important;
+  line-height:1.15!important;
+  letter-spacing:-.045em!important;
+}
+#beritaListView > div:first-child p {
+  max-width:590px;
+  line-height:1.7!important;
+}
+#searchBeritaInput {
+  min-height:46px!important;
+  border-radius:14px!important;
+  border-color:#dce8e1!important;
+  background:#fff!important;
+  box-shadow:0 3px 10px rgba(15,65,45,.035);
+}
+#beritaListView > div:nth-child(2) {
+  gap:9px!important;
+  padding-bottom:5px;
+}
+#beritaListView .news-cat-btn {
+  min-height:37px;
+  padding:8px 15px!important;
+  border-radius:999px!important;
+  transition:all .18s ease;
+}
+#beritaListView .news-cat-btn:active {
+  transform:scale(.96);
+}
+#gridSemuaBerita {
+  gap:16px!important;
+  align-items:stretch;
+}
+#gridSemuaBerita > * {
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e4eee8!important;
+  border-radius:20px!important;
+  background:#fff!important;
+  box-shadow:0 5px 18px rgba(15,65,45,.045)!important;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#gridSemuaBerita img {
+  width:100%;
+  object-fit:cover;
+}
+#beritaDetailContent {
+  border-radius:24px!important;
+  overflow:hidden;
+}
+#beritaTerkaitGrid > * {
+  border-radius:18px!important;
+  overflow:hidden;
+}
+@media(hover:hover) {
+  #gridSemuaBerita > *:hover {
+    transform:translateY(-3px);
+    box-shadow:0 12px 26px rgba(15,65,45,.09)!important;
+  }
+}
+@media(max-width:640px) {
+  #view-berita {gap:18px!important}
+  #beritaListView {gap:17px!important}
+  #beritaListView > div:first-child {
+    padding:18px!important;
+    border-radius:20px!important;
+  }
+  #beritaListView > div:first-child h1 {
+    font-size:25px!important;
+  }
+  #beritaListView > div:first-child > div:last-child {
+    width:100%;
+  }
+  #searchBeritaInput {
+    font-size:12px!important;
+  }
+  #beritaListView > div:nth-child(2) {
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  #beritaListView > div:nth-child(2)::-webkit-scrollbar {
+    display:none;
+  }
+  #gridSemuaBerita {
+    grid-template-columns:1fr!important;
+    gap:12px!important;
+  }
+  #gridSemuaBerita > * {
+    border-radius:18px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA MAP PREMIUM */
+#view-peta > div:first-child {
+  padding:20px;
+  border:1px solid #dcece3;
+  border-radius:23px;
+  background:linear-gradient(125deg,#effaf4,#fff 75%);
+  box-shadow:0 7px 22px rgba(15,65,45,.045);
+}
+#view-peta > div:first-child h1 {
+  font-size:clamp(23px,4vw,30px)!important;
+  letter-spacing:-.04em;
+}
+#view-peta > div:first-child p {
+  line-height:1.65;
+  max-width:520px;
+}
+#view-peta > div:nth-child(2) {
+  gap:11px!important;
+}
+#view-peta > div:nth-child(2) > div {
+  min-height:82px;
+  border:1px solid #e3eee7!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#f8fcf9)!important;
+  box-shadow:0 4px 14px rgba(15,65,45,.035);
+}
+#view-peta > div:nth-child(2) > div > div:first-child {
+  width:41px;
+  height:41px;
+  border-radius:14px;
+}
+#view-peta > div:nth-child(3) {
+  padding:17px!important;
+  border-radius:23px!important;
+  border:1px solid #e1ebe5!important;
+  box-shadow:0 7px 22px rgba(15,65,45,.045);
+}
+#view-peta .map-pill {
+  min-height:37px;
+  padding:9px 14px!important;
+  border-radius:999px!important;
+  white-space:nowrap;
+  transition:background .18s ease,transform .18s ease;
+}
+#view-peta .map-pill:active {
+  transform:scale(.96);
+}
+#petaDesaUtama {
+  min-height:320px;
+  border:1px solid #dce8e0!important;
+  border-radius:18px!important;
+  background:#eaf2ed;
+  z-index:0;
+}
+#view-peta h3 {
+  font-size:14px!important;
+  letter-spacing:-.01em;
+}
+#daftarTitikPeta {
+  gap:10px!important;
+}
+#daftarTitikPeta > * {
+  border:1px solid #e5eee8!important;
+  border-radius:15px!important;
+  padding:13px!important;
+  background:#fbfdfb!important;
+}
+@media(max-width:640px) {
+  #view-peta {gap:17px!important}
+  #view-peta > div:first-child {
+    padding:17px!important;
+    border-radius:20px!important;
+  }
+  #view-peta > div:first-child > div:last-child {
+    width:100%;
+  }
+  #view-peta > div:first-child > div:last-child button {
+    flex:1;
+    justify-content:center;
+    white-space:nowrap;
+  }
+  #view-peta > div:nth-child(2) {
+    gap:8px!important;
+  }
+  #view-peta > div:nth-child(2) > div {
+    min-height:73px;
+    padding:10px!important;
+    gap:9px!important;
+  }
+  #view-peta > div:nth-child(2) > div > div:first-child {
+    width:34px;
+    height:34px;
+    border-radius:11px;
+  }
+  #view-peta > div:nth-child(3) {
+    padding:12px!important;
+    border-radius:19px!important;
+  }
+  #view-peta > div:nth-child(3) > div:first-child {
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding-bottom:5px;
+  }
+  #view-peta > div:nth-child(3) > div:first-child::-webkit-scrollbar {
+    display:none;
+  }
+  #petaDesaUtama {
+    height:350px!important;
+    min-height:300px;
+    border-radius:15px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA REPORT FORM PREMIUM */
+#view-lapor > div > div {
+  border:1px solid #e2ece5!important;
+  border-radius:23px!important;
+  box-shadow:0 7px 24px rgba(15,65,45,.045);
+}
+#view-lapor h1 {
+  font-size:clamp(21px,3.5vw,27px)!important;
+  letter-spacing:-.035em;
+  line-height:1.2;
+}
+#view-lapor h2 {
+  letter-spacing:-.025em;
+}
+#formLaporan {
+  gap:17px!important;
+}
+#formLaporan label {
+  display:block;
+  margin-bottom:7px!important;
+  color:#334b3d!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+#formLaporan input:not([type="file"]),
+#formLaporan select,
+#formLaporan textarea {
+  width:100%;
+  min-height:45px;
+  padding:11px 13px!important;
+  border:1px solid #dce8e0!important;
+  border-radius:13px!important;
+  background:#fbfdfb!important;
+  color:#172b20!important;
+  font-size:13px!important;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+#formLaporan textarea {
+  min-height:100px;
+  resize:vertical;
+}
+#formLaporan input:focus,
+#formLaporan select:focus,
+#formLaporan textarea:focus {
+  border-color:#218653!important;
+  box-shadow:0 0 0 3px rgba(33,134,83,.10);
+  background:#fff!important;
+}
+#formLaporan input[type="file"] {
+  width:100%;
+  padding:12px;
+  border:1px dashed #b9d4c3;
+  border-radius:14px;
+  background:#f5faf6;
+}
+#formLaporan > div:has(#miniMapPicker) {
+  padding:15px!important;
+  border:1px solid #dcebe1!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#f0f8f2,#fbfdfb)!important;
+}
+#laporLokasiStatus {
+  line-height:1.55;
+}
+#miniMapPicker {
+  min-height:210px;
+  border:1px solid #d5e3d9!important;
+  border-radius:15px!important;
+}
+#btnKirimLaporan {
+  min-height:49px;
+  border-radius:14px!important;
+  background:linear-gradient(110deg,#14532d,#16834a)!important;
+  box-shadow:0 6px 15px rgba(20,83,45,.17);
+  font-size:13px!important;
+  letter-spacing:.01em;
+}
+#btnKirimLaporan:active {
+  transform:scale(.985);
+}
+#previewLaporImg {
+  max-width:100%;
+  border-radius:15px!important;
+}
+#daftarLaporan {
+  gap:11px!important;
+}
+#daftarLaporan > * {
+  padding:13px!important;
+  border:1px solid #e4eee7!important;
+  border-radius:15px!important;
+  background:#fbfdfb!important;
+}
+@media(max-width:640px) {
+  #view-lapor {gap:15px!important}
+  #view-lapor > div {
+    gap:14px!important;
+  }
+  #view-lapor > div > div {
+    padding:16px!important;
+    border-radius:19px!important;
+  }
+  #formLaporan {
+    gap:15px!important;
+  }
+  #formLaporan > div.grid {
+    gap:13px!important;
+  }
+  #miniMapPicker {
+    height:220px!important;
+  }
+  #formLaporan > div:has(#miniMapPicker) button {
+    min-height:40px;
+    justify-content:center;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA DIGITAL LETTER SERVICE PREMIUM */
+#view-surat > div > div {
+  border:1px solid #e1ebe5!important;
+  border-radius:23px!important;
+  box-shadow:0 7px 23px rgba(15,65,45,.045);
+}
+#view-surat h1 {
+  font-size:clamp(22px,3.5vw,28px)!important;
+  letter-spacing:-.04em;
+  line-height:1.2;
+}
+#view-surat h2,#view-surat h3 {
+  letter-spacing:-.025em;
+}
+#formSurat {
+  gap:16px!important;
+}
+#formSurat label {
+  color:#334b3d!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+#formSurat input:not([type="file"]),
+#formSurat select,
+#formSurat textarea,
+#inputCekResi {
+  min-height:45px;
+  padding:11px 13px!important;
+  border:1px solid #dce8e0!important;
+  border-radius:13px!important;
+  background:#fbfdfb!important;
+  color:#172b20!important;
+  font-size:13px!important;
+  outline:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+#formSurat textarea {
+  min-height:90px;
+  resize:vertical;
+}
+#formSurat input:focus,
+#formSurat select:focus,
+#formSurat textarea:focus,
+#inputCekResi:focus {
+  border-color:#218653!important;
+  box-shadow:0 0 0 3px rgba(33,134,83,.10);
+  background:#fff!important;
+}
+#formSurat input[type="file"] {
+  width:100%;
+  padding:12px;
+  border:1px dashed #b9d4c3;
+  border-radius:14px;
+  background:#f5faf6;
+  font-size:12px;
+}
+#btnKirimSurat {
+  min-height:49px;
+  border-radius:14px!important;
+  background:linear-gradient(110deg,#14532d,#16834a)!important;
+  box-shadow:0 6px 15px rgba(20,83,45,.16);
+  font-size:13px!important;
+}
+#btnKirimSurat:active {
+  transform:scale(.985);
+}
+#hasilSuratBaru {
+  border-radius:16px!important;
+  line-height:1.65;
+}
+#view-surat > div > div:nth-child(2) > div {
+  border-radius:19px!important;
+}
+#view-surat > div > div:nth-child(2) > div:first-child {
+  background:linear-gradient(145deg,#f1f8f3,#fff)!important;
+  border-color:#dcebe1!important;
+}
+#view-surat > div > div:nth-child(2) > div:first-child button {
+  min-height:44px;
+  padding-left:17px!important;
+  padding-right:17px!important;
+  border-radius:12px!important;
+  background:#14532d!important;
+}
+#hasilCekSurat {
+  line-height:1.65;
+}
+#view-surat > div > div:nth-child(2) > div:nth-child(2) > div > div {
+  border-radius:13px!important;
+  border-color:#e1ebe5!important;
+  background:#f7faf8!important;
+  padding:13px!important;
+  line-height:1.6;
+}
+@media(max-width:640px) {
+  #view-surat {gap:15px!important}
+  #view-surat > div {
+    gap:14px!important;
+  }
+  #view-surat > div > div {
+    padding:16px!important;
+    border-radius:19px!important;
+  }
+  #formSurat {
+    gap:14px!important;
+  }
+  #formSurat > div.grid {
+    gap:12px!important;
+  }
+  #view-surat > div > div:nth-child(2) > div:first-child > div {
+    gap:8px!important;
+  }
+  #inputCekResi {
+    min-width:0;
+    font-size:12px!important;
+  }
+  #view-surat > div > div:nth-child(2) > div:first-child button {
+    padding-left:13px!important;
+    padding-right:13px!important;
+  }
+}
+</style>
+
+
+<style>
+/* SI-KERTA UMKM MARKETPLACE PREMIUM */
+#view-umkm{gap:1.5rem!important}
+#view-umkm h1,#view-umkm h2{letter-spacing:-.035em}
+#view-umkm #formUmkm,
+#view-umkm #umkmOwnerPanel{
+  border:1px solid #e2e8f0!important;
+  border-radius:24px!important;
+  background:linear-gradient(145deg,#fff,#f8fafc)!important;
+  box-shadow:0 12px 32px rgba(15,23,42,.055)!important;
+}
+#view-umkm input:not([type=file]),
+#view-umkm select,
+#view-umkm textarea{
+  width:100%;min-width:0;border:1px solid #dbe3e9!important;
+  border-radius:13px!important;background:#fff!important;
+  color:#0f172a!important;transition:.2s;
+}
+#view-umkm input:focus,#view-umkm select:focus,
+#view-umkm textarea:focus{
+  outline:none!important;border-color:#16845a!important;
+  box-shadow:0 0 0 3px rgba(22,132,90,.12)!important;
+}
+#view-umkm input[type=file]{
+  padding:12px;border:1px dashed #a7c8b7!important;
+  border-radius:13px;background:#f0fdf4;color:#475569;
+}
+#view-umkm button{transition:transform .18s,box-shadow .18s}
+#view-umkm button:active{transform:scale(.97)}
+#view-umkm #btnKirimUmkm,
+#view-umkm #umkmProductManager button{
+  border-radius:13px!important;
+  box-shadow:0 7px 16px rgba(5,100,65,.16);
+}
+#view-umkm #daftarUmkm{
+  align-items:stretch;gap:14px!important;
+}
+#view-umkm #daftarUmkm>*{
+  min-width:0;overflow:hidden;border:1px solid #e2e8f0!important;
+  border-radius:20px!important;background:#fff!important;
+  box-shadow:0 8px 24px rgba(15,23,42,.045);
+  transition:transform .2s,box-shadow .2s;
+}
+#view-umkm #daftarUmkm>*:active{transform:scale(.99)}
+#view-umkm #umkmProdukSaya>*{
+  min-width:0;border:1px solid #e2e8f0!important;
+  border-radius:16px!important;background:#fff!important;
+  padding:12px;
+}
+#view-umkm #umkmOwnerInfo{
+  padding:14px;border-radius:14px;background:#f0fdf4;
+  color:#166534!important;
+}
+@media(hover:hover){
+ #view-umkm #daftarUmkm>*:hover{
+  transform:translateY(-3px);
+  box-shadow:0 14px 30px rgba(15,23,42,.09)
+ }
+}
+@media(max-width:640px){
+ #view-umkm{gap:18px!important}
+ #view-umkm #formUmkm,#view-umkm #umkmOwnerPanel{padding:16px!important}
+ #view-umkm #daftarUmkm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #view-umkm #daftarUmkm>*{border-radius:16px!important}
+ #view-umkm #formUmkm .grid{gap:12px}
+}
+</style>
+
+
+<style>
+/* SI-KERTA SERVICE CENTER PREMIUM */
+#view-layanan{gap:22px!important}
+#view-layanan>div:first-child{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(167,243,208,.22);
+  box-shadow:0 18px 40px rgba(6,78,59,.16);
+}
+#view-layanan>div:first-child h1{
+  max-width:580px;line-height:1.15;letter-spacing:-.04em;
+}
+#view-layanan>div:first-child p{max-width:560px;line-height:1.7}
+#view-layanan>.grid.grid-cols-2{
+  gap:12px!important;
+}
+#view-layanan>.grid.grid-cols-2>button{
+  min-width:0;min-height:128px;padding:16px!important;
+  border:1px solid #e2e8f0!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#f8fafc)!important;
+  box-shadow:0 5px 16px rgba(15,23,42,.035);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+#view-layanan>.grid.grid-cols-2>button i{
+  width:27px!important;height:27px!important;
+  padding:5px;box-sizing:content-box;
+  border-radius:11px;background:#ecfdf5;
+}
+#view-layanan>.grid.grid-cols-2>button b{
+  color:#0f172a;line-height:1.35;
+}
+#view-layanan>.grid.grid-cols-2>button span{
+  display:block;margin-top:5px;line-height:1.45;
+}
+#view-layanan #layananFormBox{
+  border:1px solid #dbe7df!important;border-radius:22px!important;
+  background:linear-gradient(145deg,#fff,#f8fafc)!important;
+  box-shadow:0 12px 30px rgba(15,23,42,.06);
+}
+#view-layanan #layananFormFields input,
+#view-layanan #layananFormFields select,
+#view-layanan #layananFormFields textarea{
+  width:100%;min-width:0;border:1px solid #dbe3e9!important;
+  border-radius:12px!important;padding:12px!important;
+  background:#fff!important;color:#0f172a!important;
+}
+#view-layanan #layananFormFields input:focus,
+#view-layanan #layananFormFields select:focus,
+#view-layanan #layananFormFields textarea:focus{
+  outline:none!important;border-color:#16845a!important;
+  box-shadow:0 0 0 3px rgba(22,132,90,.11)!important;
+}
+#view-layanan #btnKirimLayanan{
+  border-radius:13px!important;box-shadow:0 7px 16px rgba(5,100,65,.15);
+}
+#view-layanan #layananHasilAktif,
+#view-layanan #listKegiatan,
+#view-layanan #listFasilitas,
+#view-layanan #listLowongan,
+#view-layanan #listBankSampah,
+#view-layanan #listSurvei,
+#view-layanan #listNotifikasi{
+  min-width:0;
+}
+#view-layanan #layananHasilAktif>*,
+#view-layanan #listKegiatan>*,
+#view-layanan #listFasilitas>*,
+#view-layanan #listLowongan>*,
+#view-layanan #listBankSampah>*,
+#view-layanan #listSurvei>*,
+#view-layanan #listNotifikasi>*{
+  min-width:0;overflow-wrap:anywhere;
+}
+@media(hover:hover){
+ #view-layanan>.grid.grid-cols-2>button:hover{
+  transform:translateY(-3px);border-color:#a7c8b7!important;
+  box-shadow:0 13px 26px rgba(15,23,42,.08);
+ }
+}
+@media(max-width:640px){
+ #view-layanan{gap:17px!important}
+ #view-layanan>div:first-child{padding:20px!important;border-radius:22px!important}
+ #view-layanan>div:first-child h1{font-size:23px!important}
+ #view-layanan>.grid.grid-cols-2{gap:9px!important}
+ #view-layanan>.grid.grid-cols-2>button{
+  min-height:116px;padding:13px!important;border-radius:16px!important;
+ }
+ #view-layanan>.grid.grid-cols-2>button b{font-size:12px!important}
+ #view-layanan>.grid.grid-cols-2>button span{font-size:10px!important}
+ #view-layanan #layananFormBox{padding:15px!important}
+}
+</style>
+
+
+<style>
+/* SI-KERTA ADMIN WORKSPACE PREMIUM */
+#view-admin{gap:24px!important}
+#view-admin #admLogin{
+  border:1px solid #dce8e1!important;
+  border-radius:26px!important;
+  background:linear-gradient(145deg,#fff,#f5faf7)!important;
+  box-shadow:0 20px 55px rgba(15,60,40,.10)!important;
+}
+#view-admin #admLogin h1{
+  letter-spacing:-.04em;
+}
+#view-admin #admLogin input{
+  width:100%;border:1px solid #dbe3e9!important;
+  border-radius:13px!important;background:#fff!important;
+  color:#0f172a!important;
+}
+#view-admin #admLogin input:focus{
+  outline:none!important;border-color:#16845a!important;
+  box-shadow:0 0 0 3px rgba(22,132,90,.12)!important;
+}
+#view-admin #btnAdminLogin{
+  border-radius:13px!important;
+  box-shadow:0 8px 18px rgba(5,100,65,.17);
+}
+#view-admin #admPanel>div:first-child h1{
+  letter-spacing:-.04em;line-height:1.2;
+}
+#view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4{
+  gap:12px!important;
+}
+#view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div{
+  position:relative;overflow:hidden;min-width:0;
+  border:1px solid #e2e8f0!important;
+  border-radius:19px!important;background:#fff!important;
+  box-shadow:0 7px 20px rgba(15,23,42,.045);
+  transition:transform .2s,box-shadow .2s;
+}
+#view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div>div:last-child{
+  font-variant-numeric:tabular-nums;
+}
+#view-admin #admChartBars,
+#view-admin #admRecentActivity{
+  min-width:0;overflow-wrap:anywhere;
+}
+#view-admin #admPanel .surface-card{
+  border-color:#e2e8f0!important;
+  box-shadow:0 7px 22px rgba(15,23,42,.035);
+}
+#view-admin #admPanel aside{
+  border:1px solid #e2e8f0!important;
+  background:#fff!important;
+  border-radius:18px!important;
+  scrollbar-width:none;
+}
+#view-admin #admPanel aside::-webkit-scrollbar{display:none}
+#view-admin .adm-nav-btn{
+  min-height:42px;transition:background .18s,color .18s;
+}
+#view-admin #admSqlHelperBox{
+  border:1px solid #334155!important;
+  border-radius:18px!important;
+}
+#view-admin #admSqlHelperBox pre{
+  max-width:100%;white-space:pre;overflow-x:auto;
+  scrollbar-width:thin;
+}
+#view-admin button{transition:transform .18s,box-shadow .18s}
+#view-admin button:active{transform:scale(.98)}
+@media(hover:hover){
+ #view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 28px rgba(15,23,42,.08);
+ }
+ #view-admin .adm-nav-btn:hover{background:#f1f5f9}
+}
+@media(max-width:640px){
+ #view-admin{gap:18px!important}
+ #view-admin #admLogin{padding:20px!important}
+ #view-admin #admPanel{gap:17px!important}
+ #view-admin #admPanel>div:first-child h1{font-size:21px!important}
+ #view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+ }
+ #view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div{
+  padding:12px!important;border-radius:16px!important;
+ }
+ #view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div .text-xs{
+  font-size:10px!important;line-height:1.4;
+ }
+ #view-admin #admPanel>div.grid.grid-cols-2.lg\:grid-cols-4>div .text-2xl{
+  font-size:23px!important;
+ }
+ #view-admin #admPanel>div.grid.grid-cols-1.lg\:grid-cols-12{
+  gap:11px!important;
+ }
+ #view-admin #admPanel aside{
+  flex-direction:row!important;overflow-x:auto!important;
+  padding:7px!important;gap:6px!important;
+  border-radius:15px!important;
+ }
+ #view-admin .adm-nav-btn{
+  flex:0 0 auto;min-height:39px;padding:9px 11px!important;
+  font-size:10px!important;
+ }
+ #view-admin #admPanel .surface-card{
+  border-radius:17px!important;
+ }
+}
+</style>
+
+
+<style>
+/* SI-KERTA ADMIN MODULES & DATA PREMIUM */
+#view-admin #admPanel>div.grid.grid-cols-1.lg\:grid-cols-12:last-child{
+  align-items:start;
+}
+#view-admin #admPanel aside{
+  position:sticky;top:84px;max-height:calc(100vh - 105px);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+#view-admin #admPanel aside .adm-nav-btn{
+  width:100%;text-align:left;justify-content:flex-start;
+  border:1px solid transparent;border-radius:12px!important;
+}
+#view-admin #admPanel aside .adm-nav-btn.bg-deepGreen{
+  background:linear-gradient(120deg,#075b40,#087b52)!important;
+  box-shadow:0 5px 13px rgba(5,100,65,.16);
+}
+#view-admin #admPanel aside .adm-nav-btn:not(.bg-deepGreen):hover{
+  background:#f0fdf4!important;color:#166534!important;
+}
+#view-admin #admPanel .lg\:col-span-9{
+  min-width:0;border:1px solid #e2e8f0!important;
+  border-radius:22px!important;background:#fff!important;
+  box-shadow:0 9px 28px rgba(15,23,42,.045);
+}
+#view-admin #admJudulTabel{
+  letter-spacing:-.025em;line-height:1.3;
+}
+#view-admin #admForm{
+  border:1px solid #dce8e1!important;
+  border-radius:18px!important;background:#f8fbf9!important;
+}
+#view-admin #admForm input,
+#view-admin #admForm select,
+#view-admin #admForm textarea,
+#view-admin #qrAdminTools input{
+  max-width:100%;min-width:0;border:1px solid #d7e1dc!important;
+  border-radius:11px!important;padding:11px!important;
+  background:#fff!important;color:#0f172a!important;
+}
+#view-admin #admForm input:focus,
+#view-admin #admForm select:focus,
+#view-admin #admForm textarea:focus,
+#view-admin #qrAdminTools input:focus{
+  outline:none!important;border-color:#16845a!important;
+  box-shadow:0 0 0 3px rgba(22,132,90,.11)!important;
+}
+#view-admin #admForm button[type=submit],
+#view-admin #qrAdminTools button{
+  border-radius:12px!important;
+}
+#view-admin #qrAdminTools{
+  border:1px solid #b7e4c7!important;
+  border-radius:17px!important;background:#f0fdf4!important;
+}
+#view-admin #qrCameraBox{
+  min-height:180px;border-radius:15px!important;
+}
+#view-admin #admRows{
+  min-width:0;overflow-wrap:anywhere;
+}
+#view-admin #admRows>*{
+  min-width:0;max-width:100%;
+}
+#view-admin #admRows table{
+  width:100%;border-collapse:separate;border-spacing:0;
+}
+#view-admin #admRows th{
+  background:#f1f5f9;color:#334155;font-weight:700;
+  white-space:nowrap;
+}
+#view-admin #admRows td,
+#view-admin #admRows th{
+  padding:11px 12px;border-bottom:1px solid #e8edf0;
+  text-align:left;vertical-align:middle;
+}
+#view-admin #admRows img{
+  max-width:100%;height:auto;border-radius:10px;
+}
+#view-admin #admRows button{
+  border-radius:9px;
+}
+@media(max-width:1023px){
+ #view-admin #admPanel aside{
+  position:relative;top:auto;max-height:none;
+ }
+}
+@media(max-width:640px){
+ #view-admin #admPanel>div.grid.grid-cols-1.lg\:grid-cols-12{
+  display:flex!important;flex-direction:column;gap:12px!important;
+ }
+ #view-admin #admPanel aside{
+  width:100%;flex-direction:row!important;flex-wrap:nowrap!important;
+  overflow-x:auto!important;overflow-y:hidden!important;
+  padding:7px!important;gap:6px!important;
+  -webkit-overflow-scrolling:touch;
+ }
+ #view-admin #admPanel aside .adm-nav-btn{
+  width:auto!important;min-width:max-content;flex:0 0 auto;
+  min-height:40px;padding:9px 12px!important;
+  font-size:10px!important;
+ }
+ #view-admin #admPanel aside .adm-nav-btn i{
+  width:15px!important;height:15px!important;
+ }
+ #view-admin #admPanel .lg\:col-span-9{
+  width:100%;padding:14px!important;border-radius:18px!important;
+ }
+ #view-admin #admPanel .lg\:col-span-9>div:first-child{
+  align-items:flex-start!important;
+ }
+ #view-admin #admPanel .lg\:col-span-9>div:first-child>div:last-child{
+  flex-wrap:wrap;
+ }
+ #view-admin #admForm{padding:13px!important}
+ #view-admin #admRows{
+  overflow-x:auto;overscroll-behavior-x:contain;
+ }
+ #view-admin #admRows table{min-width:520px}
+ #view-admin #qrAdminTools{padding:12px!important}
+}
+</style>
+
 </body>
 </html>`;
 
@@ -4812,5 +6067,763 @@ Waktu: ${new Date().toLocaleString('id-ID')}`;
   }
 }
 </style>
+
+/* SI-KERTA ACCOUNT & PROFILE PREMIUM */
+
+<style>
+/* SI-KERTA ACCOUNT & PROFILE PREMIUM */
+#modalAkun{
+  background:rgba(8,20,17,.68)!important;
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+  padding:14px!important;
+}
+#modalAkun>div{
+  width:min(100%,470px)!important;
+  max-height:min(90dvh,820px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:clamp(18px,5vw,26px)!important;
+  border:1px solid rgba(255,255,255,.75);
+  border-radius:26px!important;
+  box-shadow:0 25px 80px rgba(0,0,0,.25)!important;
+  background:linear-gradient(145deg,#fff 0%,#f8fcf9 100%)!important;
+}
+#modalAkun h3{
+  font-size:19px!important;
+  letter-spacing:-.45px;
+}
+#modalAkun h3:before{
+  content:"";
+  display:block;
+  width:38px;height:4px;
+  margin-bottom:11px;
+  border-radius:20px;
+  background:linear-gradient(90deg,#08784c,#35b779);
+}
+#modalAkun input{
+  min-height:44px;
+  width:100%;
+  border:1px solid #d8e3dc!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#172b22!important;
+  padding:10px 12px!important;
+  font-size:13px!important;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+#modalAkun input:focus{
+  border-color:#15945d!important;
+  box-shadow:0 0 0 3px rgba(21,148,93,.12)!important;
+}
+#modalAkun label{
+  color:#263c30!important;
+  font-size:11px!important;
+  font-weight:700!important;
+}
+#modalAkun #authGuestBox>div:first-child,
+#modalAkun #authUserBox>div:nth-child(2){
+  padding:4px!important;
+  border:1px solid #e2ebe5;
+  border-radius:14px!important;
+  background:#f0f5f1!important;
+}
+#modalAkun #tabAuthLogin,
+#modalAkun #tabAuthRegister,
+#modalAkun #tabUserProfil,
+#modalAkun #tabUserRiwayat{
+  min-height:39px;
+  border-radius:10px!important;
+  transition:background .2s,color .2s,box-shadow .2s;
+}
+#modalAkun #tabAuthLogin.bg-white,
+#modalAkun #tabAuthRegister.bg-white,
+#modalAkun #tabUserProfil.bg-white,
+#modalAkun #tabUserRiwayat.bg-white{
+  background:#fff!important;
+  color:#08784c!important;
+  box-shadow:0 2px 8px rgba(15,40,25,.08)!important;
+}
+#modalAkun #registerExtraFields{
+  padding:14px 0 2px!important;
+  border-top:1px solid #e5eee8!important;
+}
+#modalAkun #btnSubmitAuth,
+#modalAkun #formProfilWarga button[type="submit"]{
+  min-height:46px;
+  border:0!important;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#086b46,#15965d)!important;
+  box-shadow:0 7px 18px rgba(8,120,76,.18);
+  font-size:13px!important;
+  letter-spacing:.1px;
+}
+#modalAkun #btnSubmitAuth:active,
+#modalAkun #formProfilWarga button:active{
+  transform:scale(.985);
+}
+#modalAkun #authUserBox>div:first-child{
+  padding:13px!important;
+  border:1px solid #c9ead7!important;
+  border-radius:14px!important;
+  background:#ecfdf3!important;
+}
+#modalAkun #formProfilWarga{
+  padding:14px;
+  border:1px solid #e3ece6;
+  border-radius:17px;
+  background:#fff;
+}
+#modalAkun #panelUserRiwayat{
+  padding:12px;
+  border:1px solid #e3ece6;
+  border-radius:14px;
+  background:#f8fbf9;
+}
+#modalAkun #panelUserRiwayat>div{
+  padding:10px!important;
+  border-radius:11px;
+  background:#fff;
+  border:1px solid #e7eee9;
+}
+#modalAkun #formProfilWarga button[type="button"]{
+  border-radius:12px!important;
+}
+#modalAkun button[onclick="tutupModalAkun()"]{
+  flex:none;
+  border:1px solid #e2eae4;
+}
+@media(max-width:480px){
+  #modalAkun{padding:10px!important}
+  #modalAkun>div{
+    max-height:88dvh;
+    padding:18px!important;
+    border-radius:23px!important;
+  }
+  #modalAkun h3{font-size:17px!important}
+  #modalAkun #formProfilWarga .grid.grid-cols-2{
+    gap:9px!important;
+  }
+}
+</style>
+
+
+/* SI-KERTA MOBILE MENU PREMIUM */
+
+<style>
+/* SI-KERTA MOBILE MENU PREMIUM */
+#mobileMenuSheet{
+  background:rgba(9,24,17,.56)!important;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+#mobileMenuSheet>div{
+  max-height:82dvh;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:22px 18px calc(100px + env(safe-area-inset-bottom))!important;
+  border-radius:27px 27px 0 0!important;
+  border:1px solid #e5eee8;
+  box-shadow:0 -18px 55px rgba(0,0,0,.16)!important;
+  background:linear-gradient(160deg,#fff 0%,#f7fbf8 100%)!important;
+}
+#mobileMenuSheet>div:before{
+  content:"";
+  display:block;
+  width:42px;height:4px;
+  margin:-10px auto 18px;
+  border-radius:10px;
+  background:#d6e2da;
+}
+#mobileMenuSheet>div>.flex.items-center.justify-between{
+  padding-bottom:13px;
+  border-bottom:1px solid #e7eee9;
+}
+#mobileMenuSheet>div>.flex.items-center.justify-between>span{
+  font-size:15px!important;
+  letter-spacing:-.25px;
+}
+#mobileMenuSheet>div>.grid{
+  gap:10px!important;
+  padding-top:3px;
+}
+#mobileMenuSheet .more-service-item,
+#mobileMenuSheet .grid>button{
+  min-width:0;
+  min-height:91px;
+  padding:12px 6px!important;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px!important;
+  border:1px solid #e2ebe5!important;
+  border-radius:17px!important;
+  background:#fff!important;
+  color:#244333!important;
+  text-align:center;
+  font-size:10px!important;
+  font-weight:700!important;
+  line-height:1.3;
+  box-shadow:0 3px 10px rgba(20,55,35,.035);
+  transition:transform .18s,border-color .18s,background .18s;
+}
+#mobileMenuSheet .more-service-item:active,
+#mobileMenuSheet .grid>button:active{
+  transform:scale(.96);
+  border-color:#8bc9a6!important;
+  background:#f0faf3!important;
+}
+#mobileMenuSheet .more-service-item svg,
+#mobileMenuSheet .grid>button svg{
+  width:23px!important;
+  height:23px!important;
+  stroke-width:1.9;
+  color:#138052!important;
+}
+#mobileMenuSheet .grid>button:nth-child(3) svg{color:#0284c7!important}
+#mobileMenuSheet .grid>button:nth-child(4) svg{color:#9333ea!important}
+#mobileMenuSheet .grid>button:nth-child(6) svg{color:#08784c!important}
+#mobileMenuSheet button[onclick*="toggleMobileMenuSheet()"]{
+  flex:none;
+  width:34px;height:34px;
+  border:1px solid #e3ebe5;
+  border-radius:11px;
+}
+.mobile-app-dock{
+  border-top:1px solid rgba(215,229,219,.9)!important;
+  background:rgba(255,255,255,.96)!important;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:0 -7px 25px rgba(20,45,30,.07)!important;
+}
+.mobile-dock-inner .mnav-btn{
+  color:#718078;
+  transition:color .2s,transform .2s;
+}
+.mobile-dock-inner .mnav-btn[data-mnav].active,
+.mobile-dock-inner .mnav-btn[aria-current="page"]{
+  color:#08784c!important;
+}
+.mobile-dock-inner .mnav-btn:active{
+  transform:scale(.93);
+}
+@media(max-width:380px){
+  #mobileMenuSheet>div{padding-left:13px!important;padding-right:13px!important}
+  #mobileMenuSheet>div>.grid{gap:7px!important}
+  #mobileMenuSheet .more-service-item,
+  #mobileMenuSheet .grid>button{
+    min-height:84px;
+    font-size:9px!important;
+  }
+}
+</style>
+
+
+/* SI-KERTA POSYANDU & HEALTH INFO PREMIUM */
+
+<style>
+/* SI-KERTA POSYANDU & HEALTH INFO PREMIUM */
+#view-posyandu > .flex:first-child{
+  padding:20px;
+  border:1px solid #e0ebe3;
+  border-radius:22px;
+  background:linear-gradient(125deg,#f0faf3,#fff 65%,#e9f7ee);
+}
+#view-posyandu h1{
+  color:#123c29!important;
+  font-size:clamp(21px,5vw,28px)!important;
+  letter-spacing:-.7px;
+  line-height:1.2;
+}
+#view-posyandu > .flex:first-child p{
+  max-width:590px;
+  margin-top:7px;
+  line-height:1.65;
+  color:#64756b!important;
+}
+#view-posyandu > .flex:first-child button{
+  min-height:40px;
+  padding:10px 14px!important;
+  border:1px solid #d8e8dd!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#176b45!important;
+  box-shadow:0 3px 10px rgba(20,70,40,.05);
+}
+#daftarInfoDesa{
+  align-items:stretch;
+  gap:14px!important;
+}
+#daftarInfoDesa > div{
+  min-width:0;
+  padding:17px!important;
+  border:1px solid #e2ebe5!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#fbfdfb)!important;
+  box-shadow:0 5px 18px rgba(20,55,35,.045);
+  overflow-wrap:anywhere;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+#daftarInfoDesa > div:active{
+  transform:scale(.99);
+  border-color:#a8d5b8!important;
+}
+#daftarInfoDesa h2,
+#daftarInfoDesa h3{
+  color:#17432e!important;
+  font-weight:800!important;
+  letter-spacing:-.2px;
+}
+#daftarInfoDesa p{
+  color:#64756b;
+  line-height:1.65;
+}
+#daftarInfoDesa button,
+#daftarInfoDesa a{
+  border-radius:11px;
+}
+#daftarInfoDesa img{
+  max-width:100%;
+  border-radius:13px;
+  object-fit:cover;
+}
+#daftarInfoDesa .animate-pulse{
+  border-radius:17px!important;
+  background:#f1f6f2!important;
+}
+@media(min-width:768px){
+  #daftarInfoDesa > div{
+    padding:20px!important;
+  }
+}
+@media(max-width:480px){
+  #view-posyandu{
+    gap:15px!important;
+  }
+  #view-posyandu > .flex:first-child{
+    padding:17px!important;
+    gap:12px!important;
+  }
+  #view-posyandu > .flex:first-child button{
+    align-self:flex-start;
+  }
+  #daftarInfoDesa{
+    grid-template-columns:1fr!important;
+    gap:11px!important;
+  }
+  #daftarInfoDesa > div{
+    padding:15px!important;
+    border-radius:16px!important;
+  }
+}
+</style>
+
+
+/* SI-KERTA SERVICE CENTER FINAL PREMIUM */
+
+<style>
+/* SI-KERTA SERVICE CENTER FINAL PREMIUM */
+#view-layanan > .rounded-3xl:first-child{
+  position:relative;
+  overflow:hidden;
+  padding:25px!important;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:25px!important;
+  background:linear-gradient(125deg,#063d2b,#08764c 65%,#159765)!important;
+  box-shadow:0 12px 30px rgba(5,75,45,.13);
+}
+#view-layanan > .rounded-3xl:first-child:after{
+  content:"";
+  position:absolute;
+  width:190px;height:190px;
+  right:-65px;bottom:-110px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:50%;
+  box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025);
+  pointer-events:none;
+}
+#view-layanan > .rounded-3xl:first-child h1{
+  max-width:540px;
+  font-size:clamp(23px,5vw,31px)!important;
+  line-height:1.2;
+  letter-spacing:-.7px;
+}
+#view-layanan > .rounded-3xl:first-child p{
+  max-width:570px;
+  line-height:1.7;
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3{
+  gap:12px!important;
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button{
+  min-width:0;
+  min-height:135px;
+  padding:16px!important;
+  border:1px solid #e1ebe4!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,#fff,#f9fcfa)!important;
+  box-shadow:0 4px 14px rgba(20,55,35,.04);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button:active{
+  transform:scale(.97);
+  border-color:#9acdae!important;
+  box-shadow:0 5px 15px rgba(20,100,55,.09);
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button svg{
+  width:27px!important;
+  height:27px!important;
+  padding:4px;
+  box-sizing:content-box;
+  border-radius:11px;
+  background:#eaf7ee;
+  color:#08784c!important;
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button b{
+  color:#17432e!important;
+  font-size:13px!important;
+  line-height:1.35;
+}
+#view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button span{
+  display:block;
+  margin-top:4px;
+  color:#718078!important;
+  font-size:10px!important;
+  line-height:1.45;
+}
+#layananFormBox{
+  padding:19px!important;
+  border:1px solid #dce9e0!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,#fff,#f8fcf9)!important;
+  box-shadow:0 6px 22px rgba(20,55,35,.05);
+}
+#layananFormTitle{
+  color:#17432e;
+  font-size:17px;
+}
+#layananFormFields label{
+  display:block;
+  color:#334b3d;
+  font-weight:700;
+  font-size:11px;
+}
+#layananFormFields input,
+#layananFormFields select,
+#layananFormFields textarea{
+  width:100%;
+  min-height:43px;
+  margin-top:6px;
+  padding:10px 12px;
+  border:1px solid #d8e4dc;
+  border-radius:11px;
+  background:#fff;
+  color:#183326;
+  font-size:13px;
+}
+#layananFormFields input:focus,
+#layananFormFields select:focus,
+#layananFormFields textarea:focus{
+  outline:none;
+  border-color:#15945d;
+  box-shadow:0 0 0 3px rgba(21,148,93,.11);
+}
+#btnKirimLayanan{
+  min-height:46px;
+  border-radius:13px!important;
+  background:linear-gradient(110deg,#086b46,#15965d)!important;
+  box-shadow:0 6px 16px rgba(8,120,76,.16);
+}
+#layananHasilAktif,
+#listKegiatan,#listFasilitas,#listLowongan,
+#listBankSampah,#listSurvei,#listNotifikasi{
+  min-width:0;
+}
+#layananHasilAktif > *,
+#listKegiatan > *,
+#listFasilitas > *,
+#listLowongan > *,
+#listBankSampah > *,
+#listSurvei > *,
+#listNotifikasi > *{
+  border-radius:16px;
+}
+@media(max-width:480px){
+  #view-layanan{gap:15px!important}
+  #view-layanan > .rounded-3xl:first-child{
+    padding:20px!important;
+    border-radius:21px!important;
+  }
+  #view-layanan > .grid.grid-cols-2.sm\:grid-cols-3{
+    gap:9px!important;
+  }
+  #view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button{
+    min-height:125px;
+    padding:12px 10px!important;
+    border-radius:16px!important;
+  }
+  #view-layanan > .grid.grid-cols-2.sm\:grid-cols-3 > button b{
+    font-size:12px!important;
+  }
+  #layananFormBox{padding:15px!important}
+}
+</style>
+
+
+/* SI-KERTA ADMIN ANALYTICS REFINEMENT */
+
+<style>
+/* SI-KERTA ADMIN ANALYTICS REFINEMENT */
+#admPanel > .flex:first-child{
+  padding:19px 21px;
+  border:1px solid #e1ebe4;
+  border-radius:20px;
+  background:linear-gradient(120deg,#f0faf3,#fff 75%);
+}
+#admPanel > .flex:first-child h1{
+  font-size:clamp(20px,4vw,27px)!important;
+  line-height:1.2;
+  letter-spacing:-.6px;
+  color:#123c29!important;
+}
+#admPanel > .grid.grid-cols-2.lg\:grid-cols-4{
+  gap:12px!important;
+}
+#admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div{
+  position:relative;
+  overflow:hidden;
+  min-width:0;
+  padding:17px!important;
+  border:1px solid #e1ebe4!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,#fff,#f9fcfa)!important;
+  box-shadow:0 4px 14px rgba(20,55,35,.045);
+}
+#admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div > div:first-child{
+  gap:8px;
+  line-height:1.4;
+  font-weight:600;
+}
+#admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div > div:first-child svg{
+  flex:none;
+  width:31px!important;
+  height:31px!important;
+  padding:7px;
+  box-sizing:content-box;
+  border-radius:11px;
+  background:#eaf7ee;
+}
+#admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div > div:last-child{
+  margin-top:9px;
+  color:#123c29!important;
+  font-size:29px!important;
+  line-height:1.1;
+  letter-spacing:-1px;
+}
+#admPanel #admChartBars,
+#admPanel #admRecentActivity,
+#admPanel #admSqlHelperBox{
+  border:1px solid #e2ebe5;
+  border-radius:18px;
+  background:#fff;
+}
+#admPanel #admChartBars,
+#admPanel #admRecentActivity{
+  padding:17px;
+}
+#admPanel #admSqlHelperBox{
+  padding:15px;
+}
+#admPanel h2,
+#admPanel h3{
+  letter-spacing:-.25px;
+}
+#admPanel .adm-nav-btn{
+  transition:background .18s,color .18s,border-color .18s;
+}
+#admPanel .adm-nav-btn:active{
+  transform:scale(.98);
+}
+#admPanel #admRows{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+  #admPanel{gap:16px!important}
+  #admPanel > .flex:first-child{
+    padding:15px!important;
+    border-radius:17px!important;
+  }
+  #admPanel > .grid.grid-cols-2.lg\:grid-cols-4{
+    gap:9px!important;
+  }
+  #admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div{
+    padding:13px!important;
+    border-radius:15px!important;
+  }
+  #admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div > div:first-child{
+    font-size:10px!important;
+  }
+  #admPanel > .grid.grid-cols-2.lg\:grid-cols-4 > div > div:last-child{
+    font-size:25px!important;
+  }
+}
+</style>
+
+
+/* SI-KERTA NEWS PORTAL FINAL POLISH */
+
+<style>
+/* SI-KERTA NEWS PORTAL FINAL POLISH */
+#view-berita{
+  gap:20px!important;
+}
+#view-berita h1,
+#view-berita h2{
+  color:#123c29!important;
+  letter-spacing:-.55px;
+}
+#view-berita input[type="search"],
+#view-berita input[type="text"]{
+  min-height:45px;
+  border:1px solid #dce7df!important;
+  border-radius:13px!important;
+  background:#fff!important;
+}
+#view-berita input:focus{
+  outline:none;
+  border-color:#15945d!important;
+  box-shadow:0 0 0 3px rgba(21,148,93,.1);
+}
+#view-berita button{
+  transition:transform .18s,border-color .18s,background .18s;
+}
+#view-berita button:active{
+  transform:scale(.97);
+}
+#view-berita #gridSemuaBerita{
+  align-items:stretch;
+  gap:14px!important;
+}
+#view-berita #gridSemuaBerita > *{
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e2ebe5!important;
+  border-radius:19px!important;
+  background:#fff!important;
+  box-shadow:0 4px 15px rgba(20,55,35,.045);
+  transition:transform .2s,box-shadow .2s;
+}
+#view-berita #gridSemuaBerita > *:active{
+  transform:scale(.99);
+}
+#view-berita #gridSemuaBerita img{
+  width:100%;
+  max-width:100%;
+  object-fit:cover;
+}
+#view-berita #gridSemuaBerita h3,
+#view-berita #gridSemuaBerita h4{
+  color:#173f2c!important;
+  font-weight:800!important;
+  line-height:1.4;
+}
+#view-berita #gridSemuaBerita p{
+  color:#68796f;
+  line-height:1.65;
+}
+#view-berita #beritaDetailView{
+  min-width:0;
+  padding:clamp(15px,4vw,25px);
+  border:1px solid #e1ebe4;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 6px 24px rgba(20,55,35,.05);
+  overflow-wrap:anywhere;
+}
+#view-berita #beritaDetailView img{
+  max-width:100%;
+  border-radius:16px;
+}
+#view-berita #beritaDetailView p{
+  line-height:1.8;
+}
+@media(max-width:480px){
+  #view-berita{gap:15px!important}
+  #view-berita #gridSemuaBerita{
+    grid-template-columns:1fr!important;
+    gap:11px!important;
+  }
+  #view-berita #gridSemuaBerita > *{
+    border-radius:16px!important;
+  }
+  #view-berita #beritaDetailView{
+    padding:15px!important;
+    border-radius:17px!important;
+  }
+}
+</style>
+
+
+/* SI-KERTA GLOBAL DESIGN CONSISTENCY FINAL */
+
+<style>
+/* SI-KERTA GLOBAL DESIGN CONSISTENCY FINAL */
+:root{
+  --sk-green:#147a4b;
+  --sk-dark:#123c29;
+  --sk-border:#e2ebe5;
+  --sk-muted:#6b7d72;
+}
+.app-view{
+  color:#243b2e;
+}
+.app-view h1,.app-view h2{
+  letter-spacing:-.45px;
+}
+.app-view input:not([type="checkbox"]):not([type="radio"]),
+.app-view select,
+.app-view textarea{
+  border-radius:12px;
+  border-color:var(--sk-border);
+}
+.app-view input:focus,
+.app-view select:focus,
+.app-view textarea:focus{
+  outline:none;
+  border-color:var(--sk-green);
+  box-shadow:0 0 0 3px rgba(20,122,75,.09);
+}
+.app-view button{
+  -webkit-tap-highlight-color:transparent;
+}
+.app-view button:focus-visible{
+  outline:3px solid rgba(20,122,75,.25);
+  outline-offset:2px;
+}
+.app-view .surface-card{
+  border-color:var(--sk-border);
+}
+.app-view img{
+  max-width:100%;
+}
+@media(max-width:640px){
+  .app-view{
+    min-width:0;
+  }
+  .app-view button,
+  .app-view a{
+    touch-action:manipulation;
+  }
+  .app-view input,
+  .app-view select,
+  .app-view textarea{
+    font-size:16px;
+  }
+}
+</style>
+
 </body>
 </html>
