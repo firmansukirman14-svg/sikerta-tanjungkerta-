@@ -5753,7 +5753,7 @@ function mulaiSOS(ev) {
   const cancel = document.getElementById('sosCancelBtn');
 
   if (title) title.textContent = 'Kirim sinyal darurat sekarang?';
-  if (hint) hint.textContent = 'SI-KERTA akan mengirim sinyal ke petugas. Lokasi GPS akan disertakan jika tersedia.';
+  if (hint) hint.textContent = 'Lokasi GPS wajib aktif dan diizinkan. SOS tidak akan dikirim jika lokasi gagal diperoleh.';
   if (count) count.textContent = 'SOS';
   if (send) {
     send.disabled = false;
@@ -5824,21 +5824,21 @@ async function konfirmasiKirimSOS() {
   const send = document.getElementById('sosConfirmSend');
   if (send) {
     send.disabled = true;
-    send.textContent = 'Mengirim SOS…';
+    send.textContent = 'Mengambil GPS…';
     send.classList.add('opacity-60');
   }
   await kirimSOSOtomatis();
 }
 
-async function ambilLokasiSOS(timeoutMs=4500){
+async function ambilLokasiSOS(timeoutMs=15000){
       if(!navigator.geolocation)return null;
       return await new Promise(resolve=>{
-        let done=false;const finish=v=>{if(done)return;done=true;resolve(v)};
+        let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v)};
         const timer=setTimeout(()=>finish(null),timeoutMs);
         navigator.geolocation.getCurrentPosition(pos=>{
-          clearTimeout(timer);const lat=Number(pos.coords.latitude.toFixed(6)),lng=Number(pos.coords.longitude.toFixed(6));
+          const lat=Number(pos.coords.latitude.toFixed(6)),lng=Number(pos.coords.longitude.toFixed(6));
           finish({lat,lng,mapsUrl:`https://maps.google.com/?q=${lat},${lng}`});
-        },()=>{clearTimeout(timer);finish(null)},{enableHighAccuracy:true,timeout:timeoutMs,maximumAge:30000});
+        },()=>{clearTimeout(timer);finish(null)},{enableHighAccuracy:true,timeout:timeoutMs,maximumAge:0});
       });
     }
     async function kirimSOSOtomatis() {
@@ -5851,7 +5851,10 @@ async function ambilLokasiSOS(timeoutMs=4500){
     if (hint) hint.textContent = 'Mencoba mengambil lokasi GPS dan mengirim SOS.';
     if (count) count.textContent = '!';
 
-    const coords = await ambilLokasiSOS(4500);
+    const coords = await ambilLokasiSOS(15000);
+    if (!coords || !Number.isFinite(coords.lat) || !Number.isFinite(coords.lng)) {
+      throw new Error('GPS_REQUIRED');
+    }
     const nama = currentProfil?.nama_lengkap || currentUser?.user_metadata?.nama_lengkap || 'Warga';
     const hp = currentProfil?.no_hp || currentUser?.user_metadata?.no_hp || 'Belum diisi';
     const kode = 'SOS-' + Date.now();
@@ -5861,9 +5864,9 @@ async function ambilLokasiSOS(timeoutMs=4500){
       no_hp: hp,
       alamat_dusun: currentProfil?.alamat_dusun || currentProfil?.alamat || 'Tidak tersedia',
       jenis_darurat: 'SOS OTOMATIS',
-      latitude: coords?.lat ?? null,
-      longitude: coords?.lng ?? null,
-      maps_url: coords?.mapsUrl ?? null,
+      latitude: coords.lat,
+      longitude: coords.lng,
+      maps_url: coords.mapsUrl,
       status: 'AKTIF - BUTUH RESPON',
       user_id: currentUser?.id || null,
       kode_sos: kode
@@ -5878,7 +5881,7 @@ async function ambilLokasiSOS(timeoutMs=4500){
 Kode: ${data.kode_sos || kode}
 Pelapor: ${nama}
 HP: ${hp || 'Tidak tersedia'}
-Lokasi: ${coords?.mapsUrl || 'GPS tidak tersedia'}
+Lokasi: ${coords.mapsUrl}
 Waktu: ${new Date().toLocaleString('id-ID')}`;
 
     let notifOk = false;
@@ -5900,9 +5903,11 @@ Waktu: ${new Date().toLocaleString('id-ID')}`;
     console.error('SOS gagal:', err);
     bunyiSOS('failure');
     if (title) title.textContent = 'SOS belum terkirim';
-    if (hint) hint.textContent = 'Pengiriman gagal. Segera hubungi 112 atau WhatsApp Siaga Desa.';
+    if (hint) hint.textContent = err?.message === 'GPS_REQUIRED'
+      ? 'GPS wajib untuk mengirim SOS. Aktifkan lokasi perangkat dan izinkan akses lokasi browser, lalu coba lagi.'
+      : 'Pengiriman gagal. Segera hubungi 112 atau WhatsApp Siaga Desa.';
     if (count) count.textContent = '!';
-    showToast('SOS gagal dikirim. Hubungi 112 jika darurat.', 'error');
+    showToast(err?.message === 'GPS_REQUIRED' ? 'SOS dibatalkan: lokasi GPS wajib tersedia.' : 'SOS gagal dikirim. Hubungi 112 jika darurat.', 'error');
   } finally {
     sosAlreadySent = false;
 
