@@ -3169,7 +3169,7 @@ Keperluan: ${keperluan || "-"}`
       ];
 
       const detailHTML = detail.map(x => `
-        <div class="rounded-xl bg-white border border-slate-100 p-3 min-w-0">
+        <div class="shrink-0 snap-start w-28 rounded-xl bg-white border border-slate-200 p-3">
           <div class="text-lg">${x[2]}</div>
           <div class="text-[10px] text-slate-500 mt-1">${x[0]}</div>
           <div class="text-sm font-bold text-slate-800 mt-0.5">${x[1]}</div>
@@ -3193,7 +3193,7 @@ Keperluan: ${keperluan || "-"}`
 
       const harianHTML = d.time.map((tanggal, i) => {
         const [nama, simbol] = labelCuacaDesa(d.weather_code[i]);
-        return `<div class="grid grid-cols-[1fr_auto_auto_auto] items-center gap-2 p-3 rounded-xl bg-white border border-slate-100">
+        return `<div class="shrink-0 snap-start w-28 p-3 rounded-xl bg-white border border-slate-200 text-center">
           <div class="text-xs font-semibold text-slate-700">${formatHariDesa(tanggal)}</div>
           <div class="text-xl">${simbol}</div>
           <div class="text-xs font-bold text-slate-800 whitespace-nowrap">${angka(d.temperature_2m_max[i])}° / ${angka(d.temperature_2m_min[i])}°</div>
@@ -3217,7 +3217,8 @@ Keperluan: ${keperluan || "-"}`
       const kategoriUV = indeksUV < 3 ? "Rendah" : indeksUV < 6 ? "Sedang" : indeksUV < 8 ? "Tinggi" : indeksUV < 11 ? "Sangat tinggi" : "Ekstrem";
 
       box.innerHTML = `
-        <div class="space-y-4">
+        <div class="space-y-3" style="color:#0f172a">
+          <style>#cuacaDesaIsi .text-slate-900,#cuacaDesaIsi .text-slate-800,#cuacaDesaIsi .text-slate-700{color:#0f172a!important} #cuacaDesaIsi .text-slate-600{color:#475569!important} #cuacaDesaIsi .text-slate-500{color:#64748b!important}</style>
           <div class="rounded-2xl bg-gradient-to-br from-emerald-100 to-sky-100 p-4">
             <div class="text-[11px] text-slate-600 font-semibold">KONDISI CUACA SEKARANG</div>
             <div class="flex items-center justify-between gap-3 mt-2">
@@ -3233,7 +3234,7 @@ Keperluan: ${keperluan || "-"}`
 
           <div>
             <div class="font-bold text-sm text-slate-800 mb-2">Detail Kondisi Atmosfer</div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${detailHTML}</div>
+            <div class="flex gap-2 overflow-x-auto pb-2 snap-x">${detailHTML}</div>
           </div>
 
           <div>
@@ -3243,7 +3244,7 @@ Keperluan: ${keperluan || "-"}`
 
           <div>
             <div class="font-bold text-sm text-slate-800 mb-2">Prakiraan Cuaca · 7 Hari</div>
-            <div class="space-y-2">${harianHTML}</div>
+            <div class="flex gap-2 overflow-x-auto pb-2 snap-x">${harianHTML}</div>
           </div>
 
           <div>
