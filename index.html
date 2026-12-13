@@ -3830,7 +3830,12 @@ Keperluan: ${keperluan || "-"}`
         if (f.type === "file") {
           return `<div class="${colSpan}"><label class="block font-semibold text-inkPrimary mb-1">${f.l}</label><input type="file" name="${f.k}" accept="image/*" class="w-full text-xs text-inkSecondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-mintSoft file:text-deepGreen file:font-semibold" /></div>`;
         }
-        return `<div class="${colSpan}"><label class="block font-semibold text-inkPrimary mb-1">${f.l}</label><input type="${f.type || "text"}" name="${f.k}" value="${safeVal}" ${f.req ? "required" : ""} placeholder="${f.ph || f.l}" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900" /></div>`;
+        const coordinateAttrs = f.k === "latitude"
+          ? 'type="number" step="any" min="-90" max="90"'
+          : f.k === "longitude"
+            ? 'type="number" step="any" min="-180" max="180"'
+            : `type="${f.type || "text"}"`;
+        return `<div class="${colSpan}"><label class="block font-semibold text-inkPrimary mb-1">${f.l}</label><input ${coordinateAttrs} name="${f.k}" value="${safeVal}" ${f.req ? "required" : ""} placeholder="${f.ph || f.l}" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-900" /></div>`;
       }).join("");
 
       document.getElementById("admForm").classList.remove("hidden");
